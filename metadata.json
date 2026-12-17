@@ -1,0 +1,6 @@
+{
+  "name": "CRAFT",
+  "description": "CRAFT — The Universal Workspace Brain. An AI-native workspace combining second brain, knowledge graph, living wiki, project context, source library, and agent governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

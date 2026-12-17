@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@craft/types": ["./packages/types/src/index.ts"],
+      "@craft/types/*": ["./packages/types/src/*"],
+      "@craft/manifest": ["./packages/manifest/src/index.ts"],
+      "@craft/manifest/*": ["./packages/manifest/src/*"],
+      "@craft/graph": ["./packages/graph/src/index.ts"],
+      "@craft/graph/*": ["./packages/graph/src/*"],
+      "@craft/core": ["./packages/core/src/index.ts"],
+      "@craft/core/*": ["./packages/core/src/*"],
+      "@craft/fake-db": ["./packages/fake-db/src/index.ts"],
+      "@craft/fake-db/*": ["./packages/fake-db/src/*"],
+      "@craft/db": ["./packages/db/src/index.ts"],
+      "@craft/db/*": ["./packages/db/src/*"],
+      "@craft/ai": ["./packages/ai/src/index.ts"],
+      "@craft/ai/*": ["./packages/ai/src/*"],
+      "@craft/design-tokens": ["./packages/design-tokens/src/index.ts"],
+      "@craft/design-tokens/*": ["./packages/design-tokens/src/*"],
+      "@craft/ui": ["./packages/ui/src/index.ts"],
+      "@craft/ui/*": ["./packages/ui/src/*"],
+      "@/*": ["./apps/web/src/*"]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "exclude": ["dist"]
+}

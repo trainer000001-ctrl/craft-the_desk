@@ -1,0 +1,344 @@
+/*
+ * ============================================================================
+ * CRAFT DESIGN SYSTEM — CENTRALIZED CSS TOKEN ARCHITECTURE
+ * Layer A: Primitive Tokens (--primitive-*)
+ * Layer B: Semantic Theme & Density Tokens (--background-*, --foreground-*, ...)
+ * Layer C: Component & Legacy Bridge Tokens (--craft-* -> Layer B)
+ * Zero duplicate color values: semantic tokens reference primitives directly.
+ * ============================================================================
+ */
+
+:root {
+  /* --- LAYER A: PRIMITIVE COLOR TOKENS --- */
+  --primitive-ink-950: #111310;
+  --primitive-ink-900: #191C18;
+  --primitive-ink-800: #222620;
+  --primitive-ink-700: #292E27;
+  --primitive-ink-600: #343A32;
+  --primitive-ink-500: #4B5147;
+  --primitive-ink-400: #74796E;
+  --primitive-ink-350: #8E9387;
+  --primitive-ink-300: #A8ABA0;
+  --primitive-ink-200: #C8C6BA;
+
+  --primitive-paper-50: #FDFBF5;
+  --primitive-paper-100: #F7F4EA;
+  --primitive-paper-200: #F0EBDD;
+  --primitive-paper-300: #E5DFCE;
+  --primitive-paper-400: #D4CEBC;
+  --primitive-paper-500: #B0A994;
+  --primitive-paper-600: #575C52;
+  --primitive-paper-700: #3E423A;
+  --primitive-paper-900: #151713;
+  --primitive-cream: #F3F0E8;
+
+  --primitive-orange-500: #FF642E;
+  --primitive-orange-400: #FF8A59;
+  --primitive-orange-600: #E04D1B;
+  --primitive-orange-700: #B83A0E;
+  --primitive-orange-800: #942D09;
+  --primitive-orange-900: #7A2306;
+
+  --primitive-lime-400: #C8E86C;
+  --primitive-lime-700: #3C5A0B;
+
+  --primitive-amber-400: #E8A849;
+  --primitive-amber-700: #8F5304;
+  --primitive-crimson-400: #F06A62;
+  --primitive-crimson-700: #B4261E;
+  --primitive-slate-400: #79A8D8;
+  --primitive-slate-700: #1F558A;
+  --primitive-violet-400: #B79AF0;
+  --primitive-violet-700: #5B399E;
+
+  /* --- LAYER A: TYPOGRAPHY PRIMITIVES --- */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- LAYER A: 4PX BASE SPACING SCALE --- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* --- LAYER A: GEOMETRY & RADIUS PRIMITIVES --- */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --radius-control: 3px;
+  --radius-panel: 4px;
+  --radius-overlay: 6px;
+  --radius-full: 9999px;
+
+  /* --- LAYER A: MOTION PRIMITIVES --- */
+  --motion-micro: 120ms;
+  --motion-standard: 160ms;
+  --motion-panel: 220ms;
+  --motion-contextual: 280ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-enter: cubic-bezier(0.12, 0.9, 0.24, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* --- LAYER A: RESPONSIVE LAYOUT PRIMITIVES --- */
+  --container-reading: 760px;
+  --container-content: 1280px;
+  --container-workspace: 1460px;
+  --sidebar-expanded: 248px;
+  --sidebar-collapsed: 64px;
+  --inspector-width: 340px;
+
+  /* --- LAYER B: DENSITY DEFAULTS (COMFORTABLE) --- */
+  --density-panel-pad: var(--space-5);
+  --density-section-gap: var(--space-6);
+  --density-item-gap: var(--space-3);
+  --density-control-h: 38px;
+  --density-control-px: var(--space-4);
+
+  /* --- LAYER B: SEMANTIC THEME TOKENS (LIGHT — EDITORIAL PAPER) --- */
+  --background-primary: var(--primitive-paper-200);
+  --background-secondary: var(--primitive-paper-100);
+  --background-elevated: var(--primitive-paper-50);
+  --background-overlay: var(--primitive-paper-300);
+  --background-editorial: var(--primitive-ink-900);
+
+  --foreground-primary: var(--primitive-paper-900);
+  --foreground-secondary: var(--primitive-paper-700);
+  --foreground-muted: var(--primitive-paper-600);
+  --foreground-inverted: var(--primitive-paper-50);
+  --foreground-editorial: var(--primitive-cream);
+  --foreground-editorial-muted: var(--primitive-ink-300);
+
+  --accent-primary: var(--primitive-orange-700);
+  --accent-primary-hover: var(--primitive-orange-800);
+  --accent-primary-active: var(--primitive-orange-900);
+  --accent-secondary: var(--primitive-lime-700);
+  --accent-primary-on-fill: var(--primitive-paper-50);
+
+  --border-default: var(--primitive-paper-400);
+  --border-subtle: var(--primitive-paper-300);
+  --border-strong: var(--primitive-paper-500);
+  --border-focus: var(--primitive-orange-700);
+
+  --status-success: var(--primitive-lime-700);
+  --status-warning: var(--primitive-amber-700);
+  --status-danger: var(--primitive-crimson-700);
+  --status-information: var(--primitive-slate-700);
+  --status-neutral: var(--primitive-paper-600);
+  --status-processing: var(--primitive-violet-700);
+
+  --interactive-default: var(--primitive-paper-100);
+  --interactive-hover: var(--primitive-paper-300);
+  --interactive-active: var(--primitive-paper-400);
+  --interactive-disabled: #EAE4D5;
+  --interactive-focus: var(--primitive-orange-700);
+
+  --elevation-panel: 0 1px 2px rgba(21, 23, 19, 0.06);
+  --elevation-overlay: 0 16px 36px rgba(21, 23, 19, 0.16);
+
+  /* --- LAYER C: UNIFIED COMPONENT & WORKSPACE ALIASES (ZERO DUPLICATION) --- */
+  --craft-bg: var(--background-primary);
+  --craft-surface: var(--background-secondary);
+  --craft-surface-raised: var(--background-elevated);
+  --craft-surface-soft: var(--background-overlay);
+  --craft-paper: var(--background-editorial);
+  --craft-paper-text: var(--foreground-editorial);
+  --craft-paper-muted: var(--foreground-editorial-muted);
+
+  --craft-text: var(--foreground-primary);
+  --craft-text-secondary: var(--foreground-secondary);
+  --craft-text-muted: var(--foreground-muted);
+
+  --craft-border: var(--border-default);
+  --craft-border-strong: var(--border-strong);
+
+  --craft-accent: var(--accent-primary);
+  --craft-accent-soft: var(--accent-primary-hover);
+  --craft-accent-ink: var(--accent-primary-on-fill);
+
+  --craft-lime: var(--status-success);
+  --craft-lime-surface: rgba(200, 232, 108, 0.22);
+  --craft-warn: var(--status-warning);
+  --craft-danger: var(--status-danger);
+}
+
+/* --- LAYER B: SEMANTIC THEME TOKENS (DARK — PRIMARY WARM INDUSTRIAL INK) --- */
+.dark {
+  --background-primary: var(--primitive-ink-950);
+  --background-secondary: var(--primitive-ink-900);
+  --background-elevated: var(--primitive-ink-800);
+  --background-overlay: var(--primitive-ink-700);
+  --background-editorial: var(--primitive-paper-200);
+
+  --foreground-primary: var(--primitive-cream);
+  --foreground-secondary: var(--primitive-ink-300);
+  --foreground-muted: var(--primitive-ink-350);
+  --foreground-inverted: var(--primitive-ink-950);
+  --foreground-editorial: var(--primitive-paper-900);
+  --foreground-editorial-muted: var(--primitive-paper-600);
+
+  --accent-primary: var(--primitive-orange-500);
+  --accent-primary-hover: var(--primitive-orange-400);
+  --accent-primary-active: var(--primitive-orange-600);
+  --accent-secondary: var(--primitive-lime-400);
+  --accent-primary-on-fill: var(--primitive-ink-950);
+
+  --border-default: var(--primitive-ink-600);
+  --border-subtle: #262B24;
+  --border-strong: var(--primitive-ink-500);
+  --border-focus: var(--primitive-orange-500);
+
+  --status-success: var(--primitive-lime-400);
+  --status-warning: var(--primitive-amber-400);
+  --status-danger: var(--primitive-crimson-400);
+  --status-information: var(--primitive-slate-400);
+  --status-neutral: var(--primitive-ink-300);
+  --status-processing: var(--primitive-violet-400);
+
+  --interactive-default: var(--primitive-ink-800);
+  --interactive-hover: var(--primitive-ink-700);
+  --interactive-active: var(--primitive-ink-600);
+  --interactive-disabled: #1D201B;
+  --interactive-focus: var(--primitive-orange-500);
+
+  --elevation-panel: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --elevation-overlay: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --craft-lime-surface: rgba(200, 232, 108, 0.14);
+}
+
+/* --- LAYER B: DENSITY MODES --- */
+[data-density="compact"] {
+  --density-panel-pad: var(--space-3);
+  --density-section-gap: var(--space-4);
+  --density-item-gap: var(--space-2);
+  --density-control-h: 32px;
+  --density-control-px: var(--space-3);
+}
+
+[data-density="spacious"] {
+  --density-panel-pad: var(--space-8);
+  --density-section-gap: var(--space-10);
+  --density-item-gap: var(--space-5);
+  --density-control-h: 44px;
+  --density-control-px: var(--space-5);
+}
+
+@layer base {
+  html {
+    background-color: var(--background-primary);
+    color: var(--foreground-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background-primary);
+    color: var(--foreground-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, textarea, select {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--motion-standard);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* --- REUSABLE GRAPHIC & TACTILE TEXTURE ASSETS --- */
+
+/* 1. Subtle paper / studio grain — restrained so small text remains crisp */
+.craft-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. Industrial drafting grid pattern (canvas, graph, diagrams) */
+.craft-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 3. Signature diagonal Signal Orange industrial stripe motif */
+.craft-signal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-primary) 0px,
+    var(--accent-primary) 7px,
+    transparent 7px,
+    transparent 14px
+  );
+}
+
+/* 4. Technical dot matrix texture for callout/specimen backing */
+.craft-dot-matrix {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Compact custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

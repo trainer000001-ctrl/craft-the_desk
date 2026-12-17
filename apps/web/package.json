@@ -1,0 +1,17 @@
+{
+  "name": "@craft/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@craft/core": "*",
+    "@craft/design-tokens": "*",
+    "@craft/graph": "*",
+    "@craft/manifest": "*",
+    "@craft/types": "*",
+    "@craft/ui": "*",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  }
+}

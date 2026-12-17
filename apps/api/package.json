@@ -1,0 +1,17 @@
+{
+  "name": "@craft/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@craft/ai": "*",
+    "@craft/db": "*",
+    "@craft/manifest": "*",
+    "@craft/types": "*",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  }
+}
